@@ -21,12 +21,19 @@ function toAmount({ value, precision, currency }) {
   };
 }
 
-function toDate(timestamp: number) {
-  const dt = new Date(timestamp);
-  const year = String(dt.getFullYear()).padStart(4, "0");
-  const month = String(dt.getMonth() + 1).padStart(2, "0");
-  const date = String(dt.getDate()).padStart(2, "0");
-  return `${year}-${month}-${date}`;
+const viennaDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Vienna",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export function toDate(timestamp: number) {
+  const { year, month, day } = Object.fromEntries(
+    viennaDate.formatToParts(timestamp).map(({ type, value }) => [type, value])
+  );
+
+  return `${year}-${month}-${day}`;
 }
 
 export default class extends TaskBaseCheerio {
