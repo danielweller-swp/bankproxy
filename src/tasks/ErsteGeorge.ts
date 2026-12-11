@@ -165,11 +165,22 @@ export default class extends TaskBaseCheerio {
       item.subtitle,
     ].filter((t) => t && t !== "");
 
+    const valueDate =
+      item.valuationDate == null ? undefined : toDate(item.valuationDate);
+    const bookingDate =
+      item.bookingDate == null ? undefined : toDate(item.bookingDate);
+
+    if (!bookingDate) {
+      console.error(
+        `ERSTE George transaction ${item.id} is missing bookingDate`
+      );
+    }
+
     return {
       transactionId: item.id,
       entryReference: item.id,
-      valueDate: toDate(item.valuationDate),
-      bookingDate: toDate(item.bookingDate),
+      valueDate: valueDate,
+      bookingDate: bookingDate,
       transactionAmount: toAmount(item.amount),
       debtorName: debtor.name,
       debtorAccount: debtor.account,
